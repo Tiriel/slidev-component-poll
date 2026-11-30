@@ -35,6 +35,9 @@ const hasResult = computed(
 const canShowResults = ref(
   canUseControls.value || (hasResult.value && props.showResults !== "none")
 );
+const answerCount = computed(
+  () => Object.keys(pollState[id.value]?.results ?? {}).length
+);
 const showPollButton = computed(() => canUseControls.value || props.editable);
 const showResultsButton = computed(
   () =>
@@ -80,6 +83,12 @@ onMounted(() => {
 <template>
   <div class="poll__header flex justify-between">
     <PollTitle :question="question" />
+    <span
+      v-if="canUseControls"
+      class="poll__count ml-auto mr-3 whitespace-nowrap opacity-70"
+    >
+      {{ answerCount }} {{ answerCount === 1 ? "answer" : "answers" }}
+    </span>
     <button
       v-if="showPollButton"
       v-show="canShowResults"

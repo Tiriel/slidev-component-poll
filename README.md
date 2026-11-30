@@ -120,6 +120,8 @@ pollSettings:
 ---
 ```
 
+The presenter view shows how many people have answered each poll next to its title, so you can tell when everyone has voted, even with anonymous polls.
+
 ### Randomize Answer Order
 
 If you want to randomize the order of answers in all polls (useful for quizzes to prevent answer position bias), add in the Front Matter:
